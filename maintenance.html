@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서비스 점검 중 | 주식회사 보수</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: #8b0000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 배경 주황 계열 무늬 */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(232,93,4,0.18) 1.5px, transparent 1.5px),
+        radial-gradient(circle, rgba(244,161,53,0.1) 1px, transparent 1px);
+      background-size: 40px 40px, 20px 20px;
+      background-position: 0 0, 10px 10px;
+      pointer-events: none;
+    }
+    /* 모서리 장식 글로우 */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(232,93,4,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 90% 80%, rgba(180,30,0,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* 상단 로고 바 */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.35);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(4px);
+    }
+    .logo-img {
+      height: 38px;
+      display: block;
+    }
+    .logo-img-fallback {
+      display: none;
+    }
+    .logo-text {
+      font-size: 22px;
+      font-weight: 600;
+      font-family: 'Noto Serif KR', serif;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    /* 메인 카드 */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 56px 64px;
+      text-align: center;
+      max-width: 560px;
+      width: 90%;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 점검 아이콘 */
+    .icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(244,161,53,0.2);
+      border: 2px solid #F9B84A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244,161,53,0.4); }
+      50%       { box-shadow: 0 0 0 16px rgba(244,161,53,0); }
+    }
+    .icon-wrap svg {
+      width: 38px; height: 38px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #FF7E00;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+    h1 em {
+      color: #F9B84A;
+      font-style: normal;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.9;
+      margin-bottom: 36px;
+    }
+
+
+    /* 문의 */
+    .contact {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    .contact a {
+      color: #F9B84A;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .contact a:hover { text-decoration: underline; }
+
+    /* 하단 */
+    .footer-note {
+      position: fixed;
+      bottom: 20px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 로고 -->
+  <div class="top-bar">
+    <img src="assets/images/logo.png"
+         alt="주식회사 보수 로고"
+         class="logo-img"
+         onerror="this.style.display='none';" />
+    
+  </div>
+
+  <!-- 메인 카드 -->
+  <div class="card">
+
+    <div class="icon-wrap">
+      <!-- 렌치+톱니 아이콘 -->
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 4a15 15 0 1 0 0 30A15 15 0 0 0 19 4Z" stroke="#F9B84A" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <path d="M13 19h12M19 13v12" stroke="#F9B84A" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="19" cy="19" r="3.5" fill="#F9B84A"/>
+      </svg>
+    </div>
+
+    <div class="badge">MAINTENANCE</div>
+
+    <h1>서비스 <em>점검</em> 중입니다</h1>
+
+    <p class="desc">
+      더 나은 서비스 제공을 위해 시스템 점검을 진행하고 있습니다.<br>
+      이용에 불편을 드려 죄송합니다.<br>
+      점검 완료 후 정상적으로 이용하실 수 있습니다.
+    </p>
+
+    <p class="contact">
+      문의사항은 <a href="tel:070-4895-1461">070-4895-1461</a> 로 연락주세요.
+    </p>
+
+  </div>
+
+  <p class="footer-note">Copyright ©2026 주식회사 보수 All rights reserved.</p>
+
+<script src="/assets/js/cms-loader.js"></script>
+</body>
+</html>

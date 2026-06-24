@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>배너2 반응형 검증 (PSD 원본 적용 후)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+  h2 { margin: 18px 24px 6px; color: #333; font-size: 14px; }
+  .frame {
+    margin: 0 24px 24px;
+    border: 2px dashed #888;
+    background: #fff;
+    overflow: hidden;
+    resize: horizontal;
+  }
+  .label { font-size: 11px; color: #666; padding: 4px 8px; background: #eee; }
+
+  /* === 적용된 새 CSS === */
+  .banner2-pic {
+    display: block;
+    width: 100%;
+    background-color: #CF340A;
+    overflow: hidden;
+  }
+  .banner2-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+
+  .w1920 { width: 1920px; }
+  .w1500 { width: 1500px; }
+  .w1280 { width: 1280px; }
+  .w1024 { width: 1024px; }
+  .w900  { width: 900px;  }
+  .w768  { width: 768px;  }
+  .w375  { width: 375px;  }
+</style>
+</head>
+<body>
+  <h2>📐 1920px — PC 이미지 풀사이즈로 표시</h2>
+  <div class="frame w1920">
+    <div class="label">너비 1920px → banner_slide_ko_pc.jpg (1920×461) 정확히 1:1 매칭</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 1500px — PC 이미지 비례 축소</h2>
+  <div class="frame w1500">
+    <div class="label">너비 1500px → PC 이미지 비례 축소, 잘림/겹침 없음</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 1280px — PC 이미지 비례 축소</h2>
+  <div class="frame w1280">
+    <div class="label">너비 1280px → PC 이미지 비례 축소</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 1024px — PC 이미지 (태블릿 가로)</h2>
+  <div class="frame w1024">
+    <div class="label">너비 1024px → 여전히 PC 이미지 (브레이크포인트 768px)</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 900px — PC 이미지 (태블릿 세로 직전)</h2>
+  <div class="frame w900">
+    <div class="label">너비 900px → 아직 PC 이미지</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 768px — 모바일 이미지로 자동 전환</h2>
+  <div class="frame w768">
+    <div class="label">너비 768px 이하 → banner_slide_ko_mobile.jpg (748×439) 로 자동 전환</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>📐 375px — 모바일 (아이폰 SE)</h2>
+  <div class="frame w375">
+    <div class="label">너비 375px → 모바일 이미지 비례 축소</div>
+    <picture class="banner2-pic">
+      <source media="(max-width: 768px)" srcset="../assets/images/banner_slide_ko_mobile.jpg">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="서간원 제품 디자인 리뉴얼 안내" class="banner2-img" />
+    </picture>
+  </div>
+
+  <h2>🌐 다국어 버전 (PC 1920px)</h2>
+  <div class="frame w1920">
+    <div class="label">한국어</div>
+    <picture class="banner2-pic">
+      <img src="../assets/images/banner_slide_ko_pc.jpg" alt="ko" class="banner2-img" />
+    </picture>
+  </div>
+  <div class="frame w1920">
+    <div class="label">English</div>
+    <picture class="banner2-pic">
+      <img src="../assets/images/banner_slide_en_pc.jpg" alt="en" class="banner2-img" />
+    </picture>
+  </div>
+  <div class="frame w1920">
+    <div class="label">中文</div>
+    <picture class="banner2-pic">
+      <img src="../assets/images/banner_slide_cn_pc.jpg" alt="cn" class="banner2-img" />
+    </picture>
+  </div>
+
+  <p style="margin: 24px; color: #777; font-size: 13px;">
+    💡 브라우저 창 자체를 좁히거나 늘리면서 768px 경계에서 PC ↔ 모바일 이미지가 자동 전환되는지 확인하세요.
+  </p>
+<script src="/assets/js/cms-loader.js"></script>
+</body>
+</html>
